@@ -13,7 +13,6 @@ export const useDiaryEntriesStore = defineStore('diary-entry', () => {
   const secretKeyStore = useSecretKeyStore();
 
   // SETUP REFS
-  const items = ref([]);
   const entries = ref([]);
   const entry = ref(null);
   const loading = ref(false);
@@ -35,14 +34,14 @@ export const useDiaryEntriesStore = defineStore('diary-entry', () => {
         data: {
           id: data.selectedDiaryEntry.id,
         },
-        masterKey: secretKeyStore.state.masterSecretKey,
+        masterSecretKey: secretKeyStore.state.masterSecretKey,
       })
 
     // HANDLE ERRORS
     } catch {
 
       // SHOW ERROR NOTIFICATION
-      notificationStore.notify('error', 'Could not delete diary entry.');
+      notificationStore.notify('error', 'Could not load diary entry.');
 
     // FINALLY
     } finally {
@@ -58,40 +57,38 @@ export const useDiaryEntriesStore = defineStore('diary-entry', () => {
   const loadDiaryEntries = async () => {
 
     // UPDATE LOADING STATE
-    loading.value = true
+    loading.value = true;
 
     // TRY-CATCH BLOCK
     try {
 
       // GET MASTER SECRET KEY
-      await secretKeyStore.actions.getMasterSecretKey()
+      await secretKeyStore.actions.getMasterSecretKey();
 
-      // UPDATE ENTRIES AND CURRENT ENTRY
+      // FETCH DIARY ENTRIES
       const diaryEntries = await diaryEntryApi.getDiaryEntries({
         masterSecretKey: secretKeyStore.state.masterSecretKey
       })
 
       // UPDATE STATE
-      entries.value = diaryEntries
-      entry.value = diaryEntries[0] ?? null
+      entries.value = diaryEntries;
+      entry.value = diaryEntries[0] ?? null;
 
-     // HANDLE ERRORS
+    // HANDLE ERRORS
     } catch {
 
       // UPDATE STATE
-      entries.value = []
-      entry.value = null
+      entries.value = [];
+      entry.value = null;
 
       // SHOW ERROR NOTIFICATION
       notificationStore.notify('error', 'Could not load diary entries.');
 
-    }
-
-      // FINALLY
-    finally {
+    // FINALLY
+    } finally {
 
       // UPDATE LOADING STATE
-      loading.value = false
+      loading.value = false;
 
     }
 
@@ -101,15 +98,15 @@ export const useDiaryEntriesStore = defineStore('diary-entry', () => {
   const createNewDiaryEntry = async () => {
 
     // UPDATE LOADING STATE
-    loading.value = true
+    loading.value = true;
 
     // TRY-CATCH BLOCK
     try {
 
       // GET MASTER SECRET KEY
-      await secretKeyStore.actions.getMasterSecretKey()
+      await secretKeyStore.actions.getMasterSecretKey();
 
-      // CREATE DIARY ENTRY AND RELOAD ALL ENTRIES
+      // CREATE DIARY ENTRY
       await diaryEntryApi.createDiaryEntry({
         masterSecretKey: secretKeyStore.state.masterSecretKey,
       });
@@ -118,7 +115,7 @@ export const useDiaryEntriesStore = defineStore('diary-entry', () => {
       await loadDiaryEntries();
 
       // SHOW NOTIFICATION
-      notificationStore.notify('success', 'Diary entry created.')
+      notificationStore.notify('success', 'Diary entry created.');
 
     // HANDLE ERRORS
     } catch {
@@ -130,7 +127,7 @@ export const useDiaryEntriesStore = defineStore('diary-entry', () => {
     } finally {
 
       // UPDATE LOADING STATE
-      loading.value = false
+      loading.value = false;
 
     }
 
@@ -140,15 +137,13 @@ export const useDiaryEntriesStore = defineStore('diary-entry', () => {
   const updateDiaryEntry = async ({ data }) => {
 
     // UPDATE LOADING STATE
-    loading.value = true
+    loading.value = true;
 
     // TRY-CATCH BLOCK
     try {
 
       // GET MASTER SECRET KEY
-      await secretKeyStore.actions.getMasterSecretKey({
-        masterSecretKey: secretKeyStore.state.masterSecretKey,
-      });
+      await secretKeyStore.actions.getMasterSecretKey();
 
       // UPDATE DIARY ENTRY
       await diaryEntryApi.updateDiaryEntry({
@@ -161,23 +156,19 @@ export const useDiaryEntriesStore = defineStore('diary-entry', () => {
       });
 
       // SHOW MESSAGE
-      notificationStore.notify('success', 'Diary entry was updated.')
+      notificationStore.notify('success', 'Diary entry was updated.');
 
-    }
-
-      // HANDLE ERRORS
-    catch {
+    // HANDLE ERRORS
+    } catch {
 
       // SHOW MESSAGE
-      notificationStore.notify('error', 'Diary could not be updated.')
-
-    }
+      notificationStore.notify('error', 'Diary could not be updated.');
 
     // FINALLY
-    finally {
+    } finally {
 
       // UPDATE LOADING STATE
-      loading.value = true;
+      loading.value = false;
 
     }
 
@@ -187,7 +178,7 @@ export const useDiaryEntriesStore = defineStore('diary-entry', () => {
   const updateDiaryEntryTitle = async ({ data }) => {
 
     // UPDATE LOADING STATE
-    loading.value = true
+    loading.value = true;
 
     // TRY-CATCH BLOCK
     try {
@@ -199,7 +190,7 @@ export const useDiaryEntriesStore = defineStore('diary-entry', () => {
     } catch {
 
       // SHOW ERROR NOTIFICATION
-      notificationStore.notify('error', 'Could not update diary entry.')
+      notificationStore.notify('error', 'Could not update diary entry.');
 
     // FINALLY
     } finally {
@@ -213,42 +204,42 @@ export const useDiaryEntriesStore = defineStore('diary-entry', () => {
 
   // FUNCTION: RESET DIARY ENTRIES
   const resetDiaryEntries = () => {
-    entries.value = []
-    entry.value = null
+    entries.value = [];
+    entry.value = null;
   }
 
   // FUNCTION: REMOVE DIARY ENTRY
   const removeDiaryEntry = async ({ data }) => {
 
     // UPDATE LOADING STATE
-    loading.value = true
+    loading.value = true;
 
     // TRY-CATCH BLOCK
     try {
 
-      // DELETE DIARY ENTRY AND RELEAD ENTRIES
+      // DELETE DIARY ENTRY AND RELOAD ENTRIES
       await diaryEntryApi.deleteDiaryEntry({
         masterSecretKey: secretKeyStore.state.masterSecretKey,
         data: {
           id: data.id,
         }
-      })
-      await loadDiaryEntries()
+      });
+      await loadDiaryEntries();
 
       // SHOW MESSAGE
-      notificationStore.notify('success', 'Diary entry deleted.')
+      notificationStore.notify('success', 'Diary entry deleted.');
 
     // HANDLE ERRORS
     } catch {
 
       // SHOW ERROR NOTIFICATION
-      notificationStore.notify('error', 'Could not delete diary entry.')
+      notificationStore.notify('error', 'Could not delete diary entry.');
 
     // FINALLY
     } finally {
 
       // UPDATE LOADING STATE
-      loading.value = false
+      loading.value = false;
 
     }
 
@@ -257,7 +248,6 @@ export const useDiaryEntriesStore = defineStore('diary-entry', () => {
   // RETURN
   return {
     state: {
-      items,
       entries,
       entry,
       loading

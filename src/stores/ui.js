@@ -16,7 +16,7 @@ export const useUiStore = defineStore('ui', () => {
     // TOGGLE VALUE
     sidebarState.value = sidebarState.value === 'open' ? 'closed' : 'open'
 
-    //STORE VALUE IN SESSION STORAGE
+    // STORE VALUE IN SESSION STORAGE
     sessionStorage.setItem('sidebar-state', sidebarState.value)
 
   };

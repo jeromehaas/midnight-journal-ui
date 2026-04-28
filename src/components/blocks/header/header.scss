@@ -72,7 +72,7 @@
     border-right-color: var(--header-border);
   }
 
-  .header__key--controller--warning {
+  .header__key-controller--warning {
     background-color: var(--header-key-controller-warning-bg);
 
     &:hover {
@@ -84,7 +84,7 @@
     }
   }
 
-  .header__key--controller--success {
+  .header__key-controller--success {
     background-color: var(--header-key-controller-success-bg);
 
     &:hover {
@@ -96,7 +96,7 @@
     }
   }
 
-  .header__key--controller--error {
+  .header__key-controller--error {
     background-color: var(--header-key-controller-error-bg);
 
     &:hover {

@@ -1,6 +1,6 @@
 <script setup>
 
-//IMPORTS
+// IMPORTS
 import './meta-document-input.scss'
 import Icon from '@/components/display/icon/icon.vue'
 import { computed } from 'vue'
@@ -63,8 +63,9 @@ const handleChange = (event) => {
     <Icon class="meta-document-input__icon" size="large">description</Icon>
     <div class="meta-document-input__wrapper">
       <label class="meta-document-input__label" for="document">{{ label }}</label>
-      <input class="meta-document-input__input" @input="handleChange" :value="value" :readonly="props.readonly" />
+      <input class="meta-document-input__input" @input="handleChange" :value="value" :readonly="props.readOnly" />
     </div>
   </div>
 </template>
+
 

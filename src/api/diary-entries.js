@@ -23,7 +23,7 @@ const getDiaryEntries = async ({ masterSecretKey }) => {
 }
 
 // FUNCTION: GET DIARY ENTRY
-export async function getDiaryEntry ({ masterSecretKey, data }) {
+const getDiaryEntry = async ({ masterSecretKey, data }) => {
 
   // SEND REQUEST
   const res = await fetch(`${ VITE_API_BASE_URL }/diary-entries/${ data.id }`, {
@@ -45,7 +45,7 @@ export async function getDiaryEntry ({ masterSecretKey, data }) {
 }
 
 // FUNCTION: CREATE DIARY ENTRY
-export async function createDiaryEntry ({ masterSecretKey }) {
+const createDiaryEntry = async ({ masterSecretKey }) => {
 
   // SEND REQUEST
   const res = await fetch(`${ VITE_API_BASE_URL }/diary-entries`, {
@@ -71,9 +71,9 @@ export async function createDiaryEntry ({ masterSecretKey }) {
 }
 
 // FUNCTION: UPDATE DIARY ENTRY
-export async function updateDiaryEntry ({ data, masterSecretKey }) {
+const updateDiaryEntry = async ({ data, masterSecretKey }) => {
 
-  // SEND RESPONSE
+  // SEND REQUEST
   const res = await fetch(`${ VITE_API_BASE_URL }/diary-entries/${ data.id }`, {
     method: 'PUT',
     headers: {
@@ -88,15 +88,18 @@ export async function updateDiaryEntry ({ data, masterSecretKey }) {
 
   // CHECK RESPONSE
   if (!res.ok) {
-    throw new Error('Failed to create diary entry')
+    throw new Error('Failed to update diary entry')
   }
 
-  // SEND RESPONSE
+  // RETURN
   return await res.json()
+
 }
 
 // FUNCTION: DELETE DIARY ENTRY
-export async function deleteDiaryEntry ({ data, masterSecretKey }) {
+const deleteDiaryEntry = async ({ data, masterSecretKey }) => {
+
+  // SEND REQUEST
   const res = await fetch(`${ VITE_API_BASE_URL }/diary-entries/${ data.id }`, {
     method: 'DELETE',
     headers: {
@@ -110,8 +113,9 @@ export async function deleteDiaryEntry ({ data, masterSecretKey }) {
     throw new Error('Failed to delete diary entry')
   }
 
-  // SEND RESPONSE
+  // RETURN
   return await res.json()
+
 }
 
 // EXPORTS
