@@ -2,7 +2,7 @@
 
 // IMPORTS
 import './icon.scss';
-import { computed, defineProps } from 'vue';
+import { computed } from 'vue';
 import { createIfFacet } from '@/utils/create-if-facet.js'
 
 // DEFINE PROPS

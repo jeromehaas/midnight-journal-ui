@@ -1,4 +1,4 @@
-// IMOPRTS
+// IMPORTS
 import { createRouter, createWebHistory } from 'vue-router'
 import MainView from '../components/views/main-view/main-view.vue';
 

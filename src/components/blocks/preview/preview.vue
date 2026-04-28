@@ -28,7 +28,7 @@ const md = new MarkdownIt({
   breaks: true
 });
 
-// ENDABLE MD PLUGINS
+// ENABLE MD PLUGINS
 md.use(taskLists, { enabled: true })
 md.use(markdownItAnchor);
 

@@ -62,7 +62,7 @@ const handleChange = (event) => {
   <div class="text-input" :class="facetClasses">
     <div class="text-input__wrapper">
       <label class="text-input__label" for="document">{{ label }}</label>
-      <input class="text-input__input" @input="handleChange" :value="value" :type="props.type" :readonly="props.readonly"/>
+      <input class="text-input__input" @input="handleChange" :value="value" :type="props.type" :readonly="props.readOnly"/>
     </div>
   </div>
 </template>

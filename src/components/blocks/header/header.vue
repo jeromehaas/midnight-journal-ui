@@ -78,7 +78,7 @@ const handleKeyClick = () => {
           :label="diaryEntry?.creationDateLabel || ''"
           :value="diaryEntry?.title || ''"
           @update:title="handleUpdate"/>
-      <div class="header__key-controller" :class="{ 'header__key--controller--warning': connectionStatus === 'warning', 'header__key--controller--success': connectionStatus === 'success',  'header__key--controller--error': connectionStatus === 'error' }" @click="handleKeyClick" >
+      <div class="header__key-controller" :class="{ 'header__key-controller--warning': connectionStatus === 'warning', 'header__key-controller--success': connectionStatus === 'success', 'header__key-controller--error': connectionStatus === 'error' }" @click="handleKeyClick">
           <Icon class="header__key-controller-icon"  size="large">key</Icon>
       </div>
       <div class="header__theme-controller" @click="toggleThemeMode">

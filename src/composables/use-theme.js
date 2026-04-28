@@ -1,5 +1,5 @@
 // IMPORTS
-import { watch, onMounted } from 'vue'
+import { watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useUiStore } from '@/stores/ui.js'
 
@@ -16,11 +16,6 @@ const useTheme = () => {
   const applyTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
   };
-
-  // ON MOUNT
-  onMounted(() => {
-    applyTheme(themeMode.value);
-  });
 
   // WATCHER
   watch(themeMode, (newTheme) => {
