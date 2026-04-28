@@ -1,0 +1,84 @@
+@use '../../../styles/variables/colors.scss' as *;
+
+.meta-document-input {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+
+  .meta-document-input__icon {
+    color: var(--meta-document-input-icon);
+  }
+
+  .meta-document-input__wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .meta-document-input__label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--meta-document-input-label);
+  }
+
+  .meta-document-input__input {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--meta-document-input-input);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &.meta-document-input--readonly {
+    cursor: pointer !important;
+
+    .meta-document-input__label {
+      cursor: pointer !important;
+    }
+
+    .meta-document-input__input {
+      pointer-events: none;
+      color: var(--meta-document-input-readonly-input);
+    }
+  }
+
+  &.meta-document-input--active {
+    background-color: var(--meta-document-input-active-bg);
+    border: 1px solid var(--meta-document-input-active-border);
+  }
+
+  &.meta-document-input--active:hover {
+    background-color: var(--meta-document-input-active-hover-bg);
+  }
+
+}
+
+[data-theme='dark'] {
+  .meta-document-input {
+    --meta-document-input-icon: #{$color--grey--100};
+    --meta-document-input-label: #{$color--grey--500};
+    --meta-document-input-input: #{$color--grey--100};
+    --meta-document-input-readonly-input: #{$color--grey--100};
+    --meta-document-input-active-bg: #{$color--accent--800};
+    --meta-document-input-active-hover-bg: #{$color--accent--600};
+    --meta-document-input-active-border: #{$color--accent--600};
+  }
+
+}
+
+[data-theme='light'] {
+  .meta-document-input {
+    --meta-document-input-icon: #{$color--grey--700};
+    --meta-document-input-label: #{$color--grey--600};
+    --meta-document-input-input: #{$color--grey--800};
+    --meta-document-input-readonly-input: #{$color--grey--800};
+    --meta-document-input-active-bg: #{$color--accent--200};
+    --meta-document-input-active-hover-bg: #{$color--accent--300};
+    --meta-document-input-active-border: #{$color--accent--700};
+  }
+  
+}

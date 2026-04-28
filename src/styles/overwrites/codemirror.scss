@@ -1,0 +1,72 @@
+@use '../variables/colors.scss' as *;
+@use 'sass:color';
+
+.cm-editor {
+  .cm-content {
+    caret-color: var(--editor-caret) !important;
+  }
+
+  &.cm-focused {
+    outline: none !important;
+  }
+
+  .cm-cursor {
+    border-left-width: 1px !important;
+    border-left-style: solid !important;
+  }
+
+  &.cm-focused .cm-cursor {
+    background-color: var(--caret-active-bg) !important;
+    border-left-color: var(--caret-active-border) !important;
+  }
+
+  &:not(.cm-focused) .cm-cursor {
+    background-color: var(--caret-inactive-bg) !important;
+    border-left-color: var(--caret-inactive-border) !important;
+  }
+
+  &.cm-focused .cm-fat-cursor,
+  &.cm-focused .cm-animate-fat-cursor {
+    background-color: var(--caret-active-bg) !important;
+    outline-width: 1px !important;
+    outline-style: solid !important;
+    outline-color: var(--caret-active-border) !important;
+    color: transparent !important;
+  }
+
+  &:not(.cm-focused) .cm-fat-cursor,
+  &:not(.cm-focused) .cm-animate-fat-cursor {
+    background-color: var(--caret-inactive-bg) !important;
+    outline-width: 1px !important;
+    outline-style: solid !important;
+    outline-color: var(--caret-inactive-border) !important;
+    color: transparent !important;
+  }
+
+  .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+    background-color: var(--caret-active-bg) !important;
+  }
+
+}
+
+[data-theme='dark'] {
+  .cm-editor {
+    --editor-caret: #{$color--accent--500};
+    --caret-active-bg: #{$color--accent--800};
+    --caret-active-border: #{$color--accent--600};
+    --caret-inactive-bg: #{$color--accent--800};
+    --caret-inactive-border: #{$color--accent--600};
+  }
+
+}
+
+[data-theme='light'] {
+  .cm-editor {
+    --editor-caret: #{$color--accent--500};
+    --caret-active-bg: #{$color--accent--200};
+    --caret-active-border: #{$color--accent--700};
+    --caret-inactive-bg: #{$color--accent--200};
+    --caret-inactive-border: #{$color--accent--700};
+  }
+
+}

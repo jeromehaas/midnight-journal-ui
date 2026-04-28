@@ -1,0 +1,52 @@
+@use '../../../styles/variables/colors.scss' as *;
+
+.sidebar {
+  width: 240px !important;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--sidebar-bg);
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: var(--sidebar-border);
+
+  .sidebar__diary-entries {
+    overflow-y: scroll;
+    padding: 16px;
+  }
+
+  .sidebar__meta-document-input {
+    margin-bottom: 16px;
+  }
+
+  .sidebar__actions {
+    margin-top: auto;
+    padding: 12px;
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-top-color: var(--sidebar-actions-border);
+  }
+
+  .sidebar__action {
+    width: 100%;
+  }
+}
+
+[data-theme='dark'] {
+  .sidebar {
+    --sidebar-bg: #{$color--grey--800};
+    --sidebar-border: #{$color--grey--700};
+    --sidebar-actions-border: #{$color--grey--700};
+  }
+
+}
+
+[data-theme='light'] {
+  .sidebar {
+    --sidebar-bg: #{$color--grey--200};
+    --sidebar-border: #{$color--grey--300};
+    --sidebar-actions-border: #{$color--grey--300};
+  }
+
+}

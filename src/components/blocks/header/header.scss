@@ -1,0 +1,167 @@
+@use '../../../styles/variables/colors.scss' as *;
+
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  height: 56px;
+
+  background-color: var(--header-bg);
+
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: var(--header-border);
+
+  .header__sidebar-controller,
+  .header__key-controller,
+  .header__theme-controller {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 100%;
+    flex-shrink: 0;
+    cursor: pointer;
+    background-color: var(--header-controller-bg);
+  }
+
+  .header__sidebar-controller:hover,
+  .header__theme-controller:hover {
+    background-color: var(--header-controller-hover-bg);
+  }
+
+  .header__sidebar-controller {
+    border-right-width: 1px;
+    border-right-style: solid;
+    border-right-color: var(--header-border);
+  }
+
+  .header__key-controller {
+    border-left-width: 1px;
+    border-left-style: solid;
+    border-left-color: var(--header-border);
+  }
+
+  .header__theme-controller {
+    border-left-width: 1px;
+    border-left-style: solid;
+    border-left-color: var(--header-border);
+
+    border-right-width: 1px;
+    border-right-style: solid;
+    border-right-color: var(--header-border);
+  }
+
+  .header__sidebar-controller-icon,
+  .header__key-controller-icon,
+  .header__theme-controller-icon {
+    color: var(--header-icon);
+    line-height: 1;
+  }
+
+  .header__heading {
+    display: grid;
+    place-content: center;
+    height: 100%;
+    padding: 0 16px;
+    white-space: nowrap;
+    color: var(--header-heading-text);
+    border-right-width: 1px;
+    border-right-style: solid;
+    border-right-color: var(--header-border);
+  }
+
+  .header__key--controller--warning {
+    background-color: var(--header-key-controller-warning-bg);
+
+    &:hover {
+      background-color: var(--header-key-controller-warning-hover-bg);
+    }
+
+    .header__key-controller-icon {
+      color: var(--header-key-controller-warning-icon);
+    }
+  }
+
+  .header__key--controller--success {
+    background-color: var(--header-key-controller-success-bg);
+
+    &:hover {
+      background-color: var(--header-key-controller-success-hover-bg);
+    }
+
+    .header__key-controller-icon {
+      color: var(--header-key-controller-success-icon);
+    }
+  }
+
+  .header__key--controller--error {
+    background-color: var(--header-key-controller-error-bg);
+
+    &:hover {
+      background-color: var(--header-key-controller-error-hover-bg);
+    }
+
+    .header__key-controller-icon {
+      color: var(--header-key-controller-error-icon);
+    }
+  }
+
+  .header__meta-document-input {
+    width: 100%;
+    height: 100%;
+    padding: 0 16px;
+  }
+
+  .header__actions {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin-left: auto;
+    padding: 0 16px;
+  }
+
+}
+
+[data-theme='dark'] {
+  .header {
+    --header-bg: #{$color--grey--800};
+    --header-border: #{$color--grey--700};
+    --header-controller-bg: #{$color--grey--800};
+    --header-controller-hover-bg: #{$color--grey--700};
+    --header-icon: #{$color--grey--100};
+    --header-heading-text: #{$color--grey--100};
+    --header-key-controller-warning-bg: #{$color--orange--200};
+    --header-key-controller-warning-hover-bg: #{$color--orange--300};
+    --header-key-controller-warning-icon: #{$color--orange--500};
+    --header-key-controller-success-bg: #{$color--green--700};
+    --header-key-controller-success-hover-bg: #{$color--green--600};
+    --header-key-controller-success-icon: #{$color--base--white};
+    --header-key-controller-error-bg: #{$color--red--200};
+    --header-key-controller-error-hover-bg: #{$color--red--300};
+    --header-key-controller-error-icon: #{$color--red--500};
+  }
+
+}
+
+[data-theme='light'] {
+  .header {
+    --header-bg: #{$color--grey--200};
+    --header-border: #{$color--grey--300};
+    --header-controller-bg: #{$color--grey--200};
+    --header-controller-hover-bg: #{$color--grey--300};
+    --header-icon: #{$color--grey--700};
+    --header-heading-text: #{$color--grey--800};
+    --header-key-controller-warning-bg: #{$color--orange--200};
+    --header-key-controller-warning-hover-bg: #{$color--orange--300};
+    --header-key-controller-warning-icon: #{$color--grey--800};
+    --header-key-controller-success-bg: #{$color--green--200};
+    --header-key-controller-success-hover-bg: #{$color--green--300};
+    --header-key-controller-success-icon: #{$color--grey--800};
+    --header-key-controller-error-bg: #{$color--red--200};
+    --header-key-controller-error-hover-bg: #{$color--red--300};
+    --header-key-controller-error-icon: #{$color--grey--800};
+  }
+
+}

@@ -1,0 +1,110 @@
+@use '@/styles/variables/colors.scss' as *;
+
+.notifications {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: auto;
+
+  .notifications__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-style: solid;
+    margin-bottom: 8px;
+    background-color: var(--notification-bg);
+    color: var(--notification-text);
+    border-color: var(--notification-border);
+  }
+
+  .notifications__item-message {
+    min-width: 0;
+  }
+
+  .notifications__item-close-icon {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--notification-icon);
+  }
+
+}
+
+[data-theme='dark'] {
+  .notifications {
+
+    .notifications__item--success {
+      --notification-bg: #{$color--green--800};
+      --notification-text: #{$color--green--100};
+      --notification-border: #{$color--green--500};
+      --notification-icon: #{$color--green--500};
+    }
+
+    .notifications__item--warning {
+      --notification-bg: #{$color--orange--800};
+      --notification-text: #{$color--orange--100};
+      --notification-border: #{$color--orange--500};
+      --notification-icon: #{$color--orange--500};
+    }
+
+    .notifications__item--error {
+      --notification-bg: #{$color--red--800};
+      --notification-text: #{$color--red--100};
+      --notification-border: #{$color--red--500};
+      --notification-icon: #{$color--red--500};
+    }
+
+    .notifications__item--info {
+      --notification-bg: #{$color--blue--800};
+      --notification-text: #{$color--blue--100};
+      --notification-border: #{$color--blue--500};
+      --notification-icon: #{$color--blue--500};
+    }
+
+  }
+
+}
+
+[data-theme='light'] {
+  .notifications {
+    .notifications__item--success {
+      --notification-bg: #{$color--green--100};
+      --notification-text: #{$color--green--900};
+      --notification-border: #{$color--green--600};
+      --notification-icon: #{$color--green--600};
+    }
+
+    .notifications__item--warning {
+      --notification-bg: #{$color--orange--100};
+      --notification-text: #{$color--orange--900};
+      --notification-border: #{$color--orange--600};
+      --notification-icon: #{$color--orange--600};
+    }
+
+    .notifications__item--error {
+      --notification-bg: #{$color--red--100};
+      --notification-text: #{$color--red--900};
+      --notification-border: #{$color--red--600};
+      --notification-icon: #{$color--red--600};
+    }
+
+    .notifications__item--info {
+      --notification-bg: #{$color--blue--100};
+      --notification-text: #{$color--blue--900};
+      --notification-border: #{$color--blue--600};
+      --notification-icon: #{$color--blue--600};
+    }
+
+  }
+
+}

@@ -1,0 +1,41 @@
+# LOGS
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ENV
+.env
+
+# MISC
+node_modules
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+
+# EDITOR DIRECTORIES AND FILES
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.tsbuildinfo
+.eslintcache
+
+# CYPRESS
+/cypress/videos/
+/cypress/screenshots/
+
+# VITEST
+__screenshots__/
+
+# VITE
+*.timestamp-*-*.mjs

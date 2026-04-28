@@ -1,0 +1,17 @@
+@use '../variables/colors.scss' as *;
+@use 'sass:color';
+
+::selection {
+  background-color: var(--selection-bg);
+  outline: var(--selection-outline);
+}
+
+[data-theme='dark'] {
+  --selection-bg: #{$color--accent--800};
+  --selection-border: #{$color--accent--600};
+}
+
+[data-theme='light'] {
+  --selection-bg: #{$color--accent--200};
+  --selection-border: #{$color--accent--700};
+}

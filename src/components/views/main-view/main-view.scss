@@ -1,0 +1,43 @@
+@use '../../../styles/variables/colors' as *;
+
+.main-view {
+  display: grid;
+  grid-template:
+    'sidebar header'
+    'sidebar content';
+  height: 100vh;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  background-color: var(--page-bg);
+
+  .main-view__header {
+    grid-area: header;
+  }
+
+  .main-view__sidebar {
+    grid-area: sidebar;
+  }
+
+  .page__editor {
+    grid-area: content;
+  }
+
+  .main-view__preview {
+    grid-area: content;
+  }
+
+}
+
+[data-theme='dark'] {
+  .main-view {
+    --page-bg: #{$color--grey--900};
+  }
+
+}
+
+[data-theme='light'] {
+  .main-view {
+    --page-bg: #{$color--grey--100};
+  }
+
+}

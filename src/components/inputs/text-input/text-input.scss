@@ -1,0 +1,80 @@
+@use '../../../styles/variables/colors.scss' as *;
+
+.text-input {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+
+  .text-input__wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .text-input__label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-input-label);
+  }
+
+  .text-input__input {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-input);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border: 1px solid var(--text-input-border);
+    padding: 8px 8px;
+    border-radius: 4px;
+  }
+
+  &.text-input--readonly {
+    cursor: pointer !important;
+
+    .text-input__label {
+      cursor: pointer !important;
+    }
+
+    .text-input__input {
+      pointer-events: none;
+      color: var(--text-input-readonly-input);
+    }
+
+  }
+
+  &.text-input--active {
+    background-color: var(--text-input-active-bg);
+    border: 1px solid var(--text-input-active-border);
+  }
+
+}
+
+[data-theme='dark'] {
+  .text-input {
+    --text-input-icon: #{$color--grey--100};
+    --text-input-label: #{$color--grey--500};
+    --text-input-input: #{$color--grey--100};
+    --text-input-border: #{$color--grey--700};
+    --text-input-readonly-input: #{$color--grey--100};
+    --text-input-active-bg: #{$color--accent--800};
+    --text-input-active-border: #{$color--accent--600};
+  }
+
+}
+
+[data-theme='light'] {
+  .text-input {
+    --text-input-icon: #{$color--grey--700};
+    --text-input-label: #{$color--grey--600};
+    --text-input-input: #{$color--grey--800};
+    --text-input-border: #{$color--grey--300};
+    --text-input-readonly-input: #{$color--grey--800};
+    --text-input-active-bg: #{$color--accent--200};
+    --text-input-active-border: #{$color--accent--700};
+  }
+
+}

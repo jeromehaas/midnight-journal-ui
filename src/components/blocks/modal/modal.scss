@@ -1,0 +1,103 @@
+@use '../../../styles/variables/colors.scss' as *;
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  .modal__background {
+    background: $color--grey--900;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    opacity: 0.5;
+  }
+
+  .modal__dialog {
+    z-index: 30;
+    width: min(640px, 100%);
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    border-radius: 4px;
+    background-color: var(--modal-bg);
+    color: var(--modal-text);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--modal-border);
+    box-shadow: 0 8px 32px 0 var(--modal-shadow);
+  }
+
+  .modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--modal-border);
+  }
+
+  .modal__title {
+    margin: 0;
+  }
+
+  .modal__body {
+    padding: 20px;
+  }
+
+  .modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 20px;
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-top-color: var(--modal-border);
+  }
+
+  .modal__close {
+    border: 0;
+    background: none;
+    color: var(--modal-icon);
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .modal-enter-active,
+  .modal-leave-active {
+    transition: opacity 0.2s ease;
+  }
+
+}
+
+[data-theme='dark'] {
+  .modal {
+    --modal-overlay: rgba(0, 0, 0, 0.6);
+    --modal-bg: #{$color--grey--800};
+    --modal-text: #{$color--grey--100};
+    --modal-border: #{$color--grey--700};
+    --modal-icon: #{$color--grey--100};
+    --modal-shadow: rgba(0, 0, 0, 0.3);
+  }
+
+}
+
+[data-theme='light'] {
+  .modal {
+    --modal-overlay: rgba(0, 0, 0, 0.25);
+    --modal-bg: #{$color--base--white};
+    --modal-text: #{$color--grey--900};
+    --modal-border: #{$color--grey--300};
+    --modal-icon: #{$color--grey--700};
+    --modal-shadow: rgba(0, 0, 0, 0.12);
+  }
+
+}

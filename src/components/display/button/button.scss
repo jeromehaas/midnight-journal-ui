@@ -1,0 +1,101 @@
+@use '../../../styles/variables/colors.scss' as *;
+
+.button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--button-text);
+
+  .button__icon {
+    color: var(--button-icon-bg);
+    font-size: 16px;
+  }
+
+  &.button--primary {
+    background-color: var(--button-primary-bg);
+    color: var(--button-primary-text);
+    border: 1px solid var(--button-primary-border);
+
+    &:hover {
+      background-color: var(--button-primary-hover-bg);
+    }
+
+  }
+
+  &.button--secondary {
+    background-color: var(--button-secondary-bg);
+    color: var(--button-secondary-text);
+    border: 1px solid var(--button-secondary-border);
+
+    &:hover {
+      background-color: var(--button-secondary-hover-bg);
+    }
+
+  }
+
+  &.button--error {
+    background-color: var(--button-error-bg);
+    color: var(--button-error-text);
+    border: 1px solid var(--button-error-border);
+
+    &:hover {
+      background-color: var(--button-error-hover-bg);
+    }
+
+  }
+
+  @media (max-width: 1000px) {
+    .button__label {
+      display: none;
+    }
+
+  }
+
+}
+
+[data-theme='dark'] {
+  .button {
+    --button-text: #{$color--grey--100};
+    --button-primary-bg: #{$color--accent--800};
+    --button-primary-border: #{$color--accent--600};
+    --button-primary-hover-bg: #{$color--accent--600};
+    --button-primary-text: #{$color--grey--100};
+    --button-error-bg: #{$color--red--800};
+    --button-error-border: #{$color--red--600};
+    --button-error-hover-bg: #{$color--red--600};
+    --button-error-text: #{$color--grey--100};
+    --button-secondary-bg: #{$color--base--transparent};
+    --button-secondary-border: #{$color--base--transparent};
+    --button-secondary-text: #{$color--grey--100};
+    --button-secondary-hover-bg: #{$color--grey--700};
+    --button-icon-bg: #{$color--grey--100};
+  }
+
+}
+
+[data-theme='light'] {
+  .button {
+    --button-text: #{$color--grey--900};
+    --button-primary-bg: #{$color--accent--200};
+    --button-primary-border: #{$color--accent--700};
+    --button-primary-hover-bg: #{$color--accent--300};
+    --button-primary-text: #{$color--grey--900};
+    --button-error-bg: #{$color--red--200};
+    --button-error-border: #{$color--red--700};
+    --button-error-hover-bg: #{$color--red--300};
+    --button-error-text: #{$color--grey--900};
+    --button-secondary-bg: #{$color--base--transparent};
+    --button-secondary-border: #{$color--base--transparent};
+    --button-secondary-text: #{$color--grey--900};
+    --button-secondary-hover-bg: #{$color--grey--300};
+    --button-icon-bg: #{$color--grey--700};
+  }
+
+}

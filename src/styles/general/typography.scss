@@ -1,0 +1,127 @@
+h1, h2, p, a, tr, td, li, label, input, button {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 20px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: 20px;
+  letter-spacing: 2px;
+  font-weight: 300;
+}
+
+p, li, a, td, input {
+  font-size: 14px;
+  letter-spacing: 0;
+  font-weight: 200;
+}
+
+label {
+  font-size: 10px;
+}
+
+.icon.material-icons {
+  font-family: 'Material Icons', monospace;
+}
+
+.editor {
+  font-size: 14px;
+  font-family: monospace;
+
+  h1 {
+    font-size: 20px;
+  }
+
+  h2, h3, h4, h5, h6, p, a, li, div, td {
+    font-family: 'DM Mono', monospace;
+  }
+
+}
+
+.preview {
+  font-family: 'DM Sans', sans-serif;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  h3 {
+    font-size: 26px;
+  }
+
+  h4 {
+    font-size: 22px;
+  }
+
+  h5 {
+    font-size: 18px;
+  }
+
+  h6 {
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  p,
+  li,
+  q,
+  a,
+  td,
+  th,
+  blockquote {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  p {
+    margin: 0 0 20px;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  em {
+    font-style: italic;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  pre code {
+    font-size: 16px;
+    white-space: pre;
+  }
+
+  th,
+  td {
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: 700;
+  }
+
+}

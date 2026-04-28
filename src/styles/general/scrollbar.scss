@@ -1,0 +1,45 @@
+@use '../variables/colors.scss' as *;
+
+* {
+  &::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+  }
+
+  &::-webkit-scrollbar-button {
+    width: 2px;
+    height: 2px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 2px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: var(--scrollbar-track);
+  }
+
+  &::-webkit-scrollbar-corner {
+    background-color: var(--scrollbar-corner);
+  }
+
+}
+
+[data-theme='dark'] {
+  * {
+    --scrollbar-thumb: #{$color--grey--500};
+    --scrollbar-track: #{$color--grey--800};
+    --scrollbar-corner: #{$color--grey--800};
+  }
+
+}
+
+[data-theme='light'] {
+  * {
+    --scrollbar-thumb: #{$color--grey--400};
+    --scrollbar-track: #{$color--grey--200};
+    --scrollbar-corner: #{$color--grey--200};
+  }
+
+}
